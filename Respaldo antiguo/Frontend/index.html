@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Aparatos Tecnológicos | proyectoP</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- Barra lateral de navegación -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>SistemaControl</h2>
+        <span>BD: proyectoP</span>
+      </div>
+      <nav class="nav-menu">
+        <a href="#dashboard" class="nav-link">Panel Principal</a>
+        <a href="#prestamos" class="nav-link">Préstamos y Devoluciones</a>
+        <a href="#equipos" class="nav-link">Inventario de Equipos</a>
+        <a href="#solicitantes" class="nav-link">Solicitantes</a>
+        <a href="#categorias" class="nav-link">Categorías</a>
+        <a href="#encargados" class="nav-link">Encargados</a>
+      </nav>
+      <div class="sidebar-footer">
+        <p><strong>Usuario:</strong> —</p>
+        <p class="role-badge">Rol: —</p>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+      <header class="topbar">
+        <h1>Sistema de Control de Aparatos Tecnológicos</h1>
+        <span class="status-pill">Segundo Avance: Frontend</span>
+      </header>
+
+      <!-- SECCIÓN 1: PANEL PRINCIPAL -->
+      <section id="dashboard" class="section-block">
+        <h2 class="section-title">Panel Principal</h2>
+        <div class="cards-grid">
+          <div class="card stat-card">
+            <h3>Total de Equipos</h3>
+            <p class="stat-number">0</p>
+            <span class="stat-desc">Registrados en inventario</span>
+          </div>
+          <div class="card stat-card">
+            <h3>Disponibles</h3>
+            <p class="stat-number text-green">0</p>
+            <span class="stat-desc">Listos para préstamo</span>
+          </div>
+          <div class="card stat-card">
+            <h3>Préstamos Activos</h3>
+            <p class="stat-number text-amber">0</p>
+            <span class="stat-desc">Equipos actualmente asignados</span>
+          </div>
+          <div class="card stat-card">
+            <h3>En Mantenimiento</h3>
+            <p class="stat-number text-red">0</p>
+            <span class="stat-desc">Requieren revisión técnica</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Últimos Movimientos de Préstamo</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Equipo (Inventario)</th>
+                  <th>Solicitante</th>
+                  <th>Encargado Entrega</th>
+                  <th>Fecha Préstamo</th>
+                  <th>Devolución Prevista</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="7">Sin registros disponibles</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: PRÉSTAMOS Y DEVOLUCIONES -->
+      <section id="prestamos" class="section-block">
+        <h2 class="section-title">Préstamos y Devoluciones</h2>
+        <div class="two-cols">
+          <div class="card">
+            <h3>Registrar Salida (Nuevo Préstamo)</h3>
+            <form action="#prestamos" class="form-grid">
+              <div class="form-group">
+                <label for="p-equipo">Equipo Disponible *</label>
+                <select id="p-equipo" required>
+                  <option value="">Seleccionar equipo...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="p-solicitante">Solicitante *</label>
+                <select id="p-solicitante" required>
+                  <option value="">Seleccionar solicitante...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="p-encargado">Encargado que Entrega *</label>
+                <select id="p-encargado" required>
+                  <option value="">Seleccionar encargado...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="p-fecha-prevista">Fecha Devolución Prevista *</label>
+                <input type="datetime-local" id="p-fecha-prevista" required>
+              </div>
+              <div class="form-group">
+                <label for="p-condicion">Condición de Entrega *</label>
+                <select id="p-condicion" required>
+                  <option value="">Seleccionar condición...</option>
+                  <option value="excelente">excelente</option>
+                  <option value="buena">buena</option>
+                  <option value="regular">regular</option>
+                  <option value="con_detalles">con_detalles</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Registrar Préstamo</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Registrar Devolución de Equipo</h3>
+            <form action="#prestamos" class="form-grid">
+              <div class="form-group">
+                <label for="d-prestamo">Préstamo Activo *</label>
+                <select id="d-prestamo" required>
+                  <option value="">Seleccionar préstamo activo...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="d-encargado">Encargado que Recibe *</label>
+                <select id="d-encargado" required>
+                  <option value="">Seleccionar encargado...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="d-condicion">Condición de Devolución *</label>
+                <select id="d-condicion" required>
+                  <option value="">Seleccionar condición...</option>
+                  <option value="excelente">excelente</option>
+                  <option value="buena">buena</option>
+                  <option value="regular">regular</option>
+                  <option value="con_detalles">con_detalles</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="d-obs">Observaciones de Devolución</label>
+                <input type="text" id="d-obs" maxlength="100">
+              </div>
+              <button type="submit" class="btn btn-secondary">Confirmar Devolución</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Historial Completo de Préstamos</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Equipo</th>
+                  <th>Solicitante</th>
+                  <th>Entrega / Recepción</th>
+                  <th>Condición (Ent. / Dev.)</th>
+                  <th>Observaciones</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="7">Sin registros disponibles</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: EQUIPOS -->
+      <section id="equipos" class="section-block">
+        <h2 class="section-title">Inventario de Equipos</h2>
+        <div class="card">
+          <h3>Registrar Nuevo Equipo Tecnológico</h3>
+          <form action="#equipos" class="form-row">
+            <div class="form-group">
+              <label for="e-inventario">Número Inventario *</label>
+              <input type="text" id="e-inventario" required>
+            </div>
+            <div class="form-group">
+              <label for="e-categoria">Categoría *</label>
+              <select id="e-categoria" required>
+                <option value="">Seleccionar categoría...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="e-descripcion">Descripción *</label>
+              <input type="text" id="e-descripcion" required>
+            </div>
+            <div class="form-group">
+              <label for="e-marca">Marca *</label>
+              <input type="text" id="e-marca" required>
+            </div>
+            <div class="form-group">
+              <label for="e-modelo">Modelo *</label>
+              <input type="text" id="e-modelo" required>
+            </div>
+            <div class="form-group">
+              <label for="e-serie">Número de Serie</label>
+              <input type="text" id="e-serie">
+            </div>
+            <div class="form-group">
+              <label for="e-condicion">Condición Actual</label>
+              <select id="e-condicion">
+                <option value="">Seleccionar...</option>
+                <option value="excelente">excelente</option>
+                <option value="buena
