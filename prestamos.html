@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SistemaControl - Préstamos y Devoluciones</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS propio -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- Barra de navegación superior con el mismo color morado (#4f2c50) del sistema -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #4f2c50;">
+            <div class="container">
+                <!-- Nombre del sistema a la izquierda; regresa al inicio -->
+            <a class="navbar-brand fw-bold" href="index.html">SistemaControl</a>
+            <!-- Botón de menú hamburguesa para pantallas pequeñas o celulares -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuNavegacion">  <!-- Lista de enlaces alineada a la derecha (ms-auto) -->
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="equipos.html">Equipos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="prestamos.html">Préstamos y Devoluciones</a>  <!-- La clase 'active' resalta 'Préstamos y Devoluciones' como la sección actual -->
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="solicitantes.html">Solicitantes</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+   
+    <!-- Contenedor principal centrado con margen superior e inferior -->
+    <main class="container my-4">
+        <h4 class="mb-3">Préstamos y Devoluciones</h4>
+
+        <!-- Fila de dos columnas en pantallas grandes (col-lg-6) para mostrar Salida a la izquierda y Devolución a la derecha -->
+        <div class="row g-4 mb-4">
+<!-- 1. Columna izquierda: Formulario de Salida (conectado a la tabla: prestamos) -->
+             <div class="col-12 col-lg-6">
+                <div class="card shadow-sm h-100">  <!-- h-100 hace que ambas tarjetas tengan exactamente la misma altura -->
+                    <div class="card-header bg-white fw-bold">
+                        Registrar Salida (Nuevo Préstamo)
+                    </div>
+                    <div class="card-body">
+                        <form id="formPrestamo">    <!-- El id="formPrestamo" servirá para procesar el préstamo desde JavaScript (app.js) -->
+                            <div class="mb-3">      <!-- Selector de equipo: JavaScript cargará aquí solo los equipos con disponibilidad = 'disponible' -->
+                                <label for="id_equipo" class="form-label">Equipo Disponible *</label>
+                                <select class="form-select" id="id_equipo" name="id_equipo" required>
+                                    <option value="" selected disabled>Seleccione equipo...</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">     <!-- Selector de solicitante: se llena desde la tabla 'solicitantes' -->
+                                <label for="id_solicitante" class="form-label">Solicitante *</label>
+                                <select class="form-select" id="id_solicitante" name="id_solicitante" required>
+                                    <option value="" selected disabled>Seleccione solicitante...</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="id_encargado_entrega" class="form-label">Encargado que Entrega *</label>
+                                <select class="form-select" id="id_encargado_entrega" name="id_encargado_entrega" required>
+                                    <option value="" selected disabled>Seleccione encargado...</option>
+                                </select>
+                            </div>
+                            <div class="row g-3 mb-3">          <!-- Fila dividida para fecha/hora programada de regreso y estado físico en que sale -->
+                                <div class="col-12 col-md-6">
+                                    <label for="fecha_devolucion" class="form-label">Fecha Devolución Programada *</label>
+                                    <input type="datetime-local" class="form-control" id="fecha_devolucion" name="fecha_devolucion" required> <!-- type="datetime-local" coincide con el formato DATETIME de MariaDB/MySQL -->
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="condicion_entrega" class="form-label">Condición de Entrega *</label>
+                                    <select class="form-select" id="condicion_entrega" name="condicion_entrega" required>
+                                        <option value="excelente">Excelente</option>
+                                        <option value="buena" selected>Buena</option>
+                                        <option value="regular">Regular</option>
+                                        <option value="con_detalles">Con detalles</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn text-white" style="background-color: #4f2c50; border-color: #4f2c50;">Registrar Préstamo</button>      <!-- Botón principal en morado (#4f2c50) y botón secundario para limpiar el formulario -->
+                            <button type="reset" class="btn btn-outline-secondary ms-2">Limpiar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+<!-- 2. Columna derecha: Formulario de Entrada (actualiza el registro en la tabla: prestamos) -->
+             <div class="col-12 col-lg-6">
+                <div class="card shadow-sm h-100">   <!-- h-100 iguala la altura con la tarjeta de préstamos de la izquierda -->
+                    <div class="card-header bg-white fw-bold">
+                        Registrar Entrada (Devolución de Equipo)
+                    </div>
+                    <div class="card-body">
+                        <form id="formDevolucion">     <!-- El id="formDevolucion" enviará el cierre del préstamo desde JavaScript (app.js) -->
+                            <div class="mb-3">         <!-- Selector de préstamo: cargará solo los préstamos activos (sin fecha de devolución real) -->
+                                <label for="id_prestamo" class="form-label">Préstamo Activo *</label>
+                                <select class="form-select" id="id_prestamo" name="id_prestamo" required>
+                                    <option value="" selected disabled>Seleccione préstamo activo...</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">      <!-- Selector del encargado de área que recibe el equipo de regreso -->
+                                <label for="id_encargado_recepcion" class="form-label">Encargado que Recibe *</label>
+                                <select class="form-select" id="id_encargado_recepcion" name="id_encargado_recepcion" required>
+                                    <option value="" selected disabled>Seleccione encargado...</option>
+                                </select>
+                            </div>
+                            <div class="row g-3 mb-3">      <!-- Fila dividida para fecha/hora real de entrega y estado físico en que regresa el equipo -->
+                                <div class="col-12 col-md-6">
+                                    <label for="fecha_devolucion_real" class="form-label">Fecha Devolución Real *</label>
+                                    <!-- type="datetime-local" coincide con el formato DATETIME de la base de datos -->
+                                    <input type="datetime-local" class="form-control" id="fecha_devolucion_real" name="fecha_devolucion_real" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="condicion_devolucion" class="form-label">Condición de Devolución *</label>
+                                    <select class="form-select" id="condicion_devolucion" name="condicion_devolucion" required>
+                                        <option value="excelente">Excelente</option>
+                                        <option value="buena" selected>Buena</option>
+                                        <option value="regular">Regular</option>
+                                        <option value="con_detalles">Con detalles</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">   <!-- Campo opcional para anotar daños, accesorios faltantes o notas de recepción (máx. 100 caracteres) -->
+                                <label for="observaciones_devolucion" class="form-label">Observaciones de Devolución (Opcional)</label>
+                                <input type="text" class="form-control" id="observaciones_devolucion" name="observaciones_devolucion" maxlength="100">
+                            </div>
+                            <button type="submit" class="btn btn-success">Confirmar Devolución</button>   <!-- Botón en verde (btn-success) para distinguir visualmente la entrada/devolución frente a la salida -->
+                            <button type="reset" class="btn btn-outline-secondary ms-2">Limpiar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<!-- 3. Tarjeta con la Tabla de Control de Préstamos y Devoluciones (conectada a la tabla: prestamos) -->        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2"> <!-- Encabezado con título a la izquierda y buscador rápido a la derecha -->
+                <span class="fw-bold">Historial de Préstamos y Devoluciones</span>   
+                <input type="text" id="buscarPrestamo" class="form-control form-control-sm w-auto" placeholder="Buscar...">     <!-- Campo de búsqueda que filtrará las filas de la tabla desde JavaScript (app.js) -->
+            </div>
+            <div class="card-body p-0">   <!-- Cuerpo sin relleno (p-0) para ajustar la tabla al borde de la tarjeta -->
+                <div class="table-responsive">     <!-- Contenedor responsivo para permitir desplazamiento horizontal en pantallas pequeñas -->
+                    <table class="table table-hover align-middle mb-0" id="tablaPrestamos">
+                        <thead class="table-light">   <!-- Encabezados de las 9 columnas del historial de movimientos -->
+                            <tr>
+                                <th>ID</th>
+                                <th>Equipo</th>
+                                <th>Solicitante</th>
+                                <th>Encargado Entrega</th>
+                                <th>Fecha Préstamo</th>
+                                <th>Devolución Programada</th>
+                                <th>Devolución Real</th>
+                                <th>Cond. Entrega / Dev.</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>   <!-- Cuerpo de la tabla donde JavaScript/PHP cargará los movimientos registrados -->
+                            <tr>
+                                <td colspan="9" class="text-center text-muted py-4">No hay préstamos registrados</td>   <!-- colspan="9" abarca todo el ancho de la tabla cuando aún no hay registros -->
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+   <!-- JavaScript de Bootstrap 5.3 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS propio -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

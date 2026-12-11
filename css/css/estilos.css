@@ -1,0 +1,92 @@
+/* =========================================================
+   Variables globales de identidad visual - SistemaControl
+   ========================================================= */
+:root {
+    --color-primario: #4f2c50;
+    --color-primario-hover: #3b203c;
+    --color-primario-claro: rgba(79, 44, 80, 0.12);
+    --color-fondo: #f8f7f9; /* Neutro muy suave con un ligero matiz acorde al morado */
+}
+
+/* Fondo general de la página */
+body {
+    background-color: var(--color-fondo);
+}
+
+/* =========================================================
+   Barra de navegación superior
+   ========================================================= */
+.navbar-sistema {
+    background-color: var(--color-primario);
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.navbar-sistema .nav-link.active {
+    font-weight: 600;
+    border-bottom: 2px solid #ffffff;
+}
+
+/* =========================================================
+   Tarjetas de resumen (index.html)
+   ========================================================= */
+.card-resumen {
+    border: none;
+    border-left: 4px solid var(--color-primario); /* Cambiado de #ddfd0d al morado institucional */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================================
+   Botones institucionales (reemplazan los estilos inline)
+   ========================================================= */
+.btn-sistema {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+    color: #ffffff;
+}
+
+.btn-sistema:hover,
+.btn-sistema:focus {
+    background-color: var(--color-primario-hover);
+    border-color: var(--color-primario-hover);
+    color: #ffffff;
+}
+
+.btn-outline-sistema {
+    color: var(--color-primario);
+    border-color: var(--color-primario);
+    background-color: transparent;
+}
+
+.btn-outline-sistema:hover,
+.btn-outline-sistema:focus {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+    color: #ffffff;
+}
+
+/* =========================================================
+   Ajustes en formularios, tarjetas y tablas
+   ========================================================= */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 0.25rem var(--color-primario-claro);
+}
+
+.card {
+    border: none;
+    border-radius: 0.5rem;
+}
+
+.card-header {
+    border-bottom: 1px solid #e9ecef;
+}
+
+.table thead th {
+    white-space: nowrap;
+    font-size: 0.875rem;
+    color: #495057;
+}

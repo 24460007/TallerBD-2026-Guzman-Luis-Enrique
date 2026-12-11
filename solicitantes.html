@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SistemaControl - Solicitantes y Encargados</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS propio -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- Barra de navegación superior con el color morado (#4f2c50) del sistema -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #4f2c50;">
+            <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">SistemaControl</a>  <!-- Nombre del sistema a la izquierda; regresa al inicio -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion">  <!-- Botón de menú hamburguesa para pantallas pequeñas o celulares -->
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuNavegacion">    <!-- Lista de enlaces alineada a la derecha (ms-auto) -->
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="equipos.html">Equipos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prestamos.html">Préstamos y Devoluciones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="solicitantes.html">Solicitantes</a>    <!-- La clase 'active' resalta 'Solicitantes' como la sección actual -->
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Contenedor principal centrado con margen superior e inferior -->
+    <main class="container my-4">
+        <h4 class="mb-3">Gestión de Personal (Solicitantes y Encargados)</h4>
+
+        <!-- Fila de dos columnas en pantallas grandes (col-lg-6) para mostrar Solicitantes a la izquierda y Encargados a la derecha -->
+        <div class="row g-4 mb-4">
+
+
+<!-- 1. Columna izquierda: Formulario para registrar Solicitante (conectado a la tabla: solicitantes) -->          
+   <div class="col-12 col-lg-6">
+                <div class="card shadow-sm h-100">    <!-- h-100 iguala la altura con la tarjeta de encargados de la derecha -->
+                    <div class="card-header bg-white fw-bold">
+                        Registrar Nuevo Solicitante
+                    </div>
+                    <div class="card-body">
+                        <form id="formSolicitante">  <!-- El id="formSolicitante" permitirá enviar los datos a PHP mediante JavaScript (app.js) -->
+                            <div class="row g-3 mb-3">    <!-- Fila 1: Matrícula/Número institucional y estado en el sistema -->
+                                <div class="col-12 col-md-6">
+                                    <label for="numero_institucional" class="form-label">Número Institucional *</label>
+                                    <!-- Identificador único del alumno o trabajador (máx. 50 caracteres, obligatorio) -->
+                                    <input type="text" class="form-control" id="numero_institucional" name="numero_institucional" maxlength="50" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="estado_solicitante" class="form-label">Estado *</label>
+                                    <select class="form-select" id="estado_solicitante" name="estado" required>  <!-- Coincide con los valores ENUM ('activo', 'inactivo') de la base de datos -->
+                                        <option value="activo" selected>Activo</option>
+                                        <option value="inactivo">Inactivo</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">  <!-- Fila 2: Nombre completo del solicitante (máx. 100 caracteres) -->
+                                <label for="nombre_solicitante" class="form-label">Nombre Completo *</label>
+                                <input type="text" class="form-control" id="nombre_solicitante" name="nombre" maxlength="100" required>
+                            </div>
+
+                            <div class="row g-3 mb-3">  <!-- Fila 3: Área o carrera a la que pertenece y teléfono de contacto opcional -->
+                                <div class="col-12 col-md-6">
+                                    <label for="departamento" class="form-label">Departamento *</label>
+                                    <input type="text" class="form-control" id="departamento" name="departamento" maxlength="80" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="telefono" class="form-label">Teléfono (Opcional)</label>
+                                    <input type="text" class="form-control" id="telefono" name="telefono" maxlength="50">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn text-white" style="background-color: #4f2c50; border-color: #4f2c50;">Guardar Solicitante</button> <!-- Botón principal en morado (#4f2c50) y botón secundario para limpiar los campos -->
+                            <button type="reset" class="btn btn-outline-secondary ms-2">Limpiar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+
+           <!-- 2. Columna derecha: Formulario para registrar Encargado (conectado a la tabla: encargados) -->
+            <div class="col-12 col-lg-6">
+                <!-- h-100 iguala la altura con la tarjeta de solicitantes de la izquierda -->
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-white fw-bold">
+                        Registrar Nuevo Encargado
+                    </div>
+                    <div class="card-body">
+                        <!-- El id="formEncargado" enviará los datos del personal responsable a PHP mediante app.js -->
+                        <form id="formEncargado">
+                            <!-- Fila 1: Número de empleado y estado en el sistema -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-md-6">
+                                    <label for="numero_empleado" class="form-label">Número de Empleado *</label>
+                                    <!-- Identificador laboral único (máx. 50 caracteres, obligatorio) -->
+                                    <input type="text" class="form-control" id="numero_empleado" name="numero_empleado" maxlength="50" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="estado_encargado" class="form-label">Estado *</label>
+                                    <!-- Coincide con los valores ENUM ('activo', 'inactivo') de la base de datos -->
+                                    <select class="form-select" id="estado_encargado" name="estado" required>
+                                        <option value="activo" selected>Activo</option>
+                                        <option value="inactivo">Inactivo</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Fila 2: Nombre completo del encargado (máx. 100 caracteres) -->
+                            <div class="mb-3">
+                                <label for="nombre_encargado" class="form-label">Nombre Completo *</label>
+                                <input type="text" class="form-control" id="nombre_encargado" name="nombre" maxlength="100" required>
+                            </div>
+                            
+                            <!-- Fila 3: Credenciales de acceso al sistema -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-md-6">
+                                    <label for="usuario" class="form-label">Usuario *</label>
+                                    <input type="text" class="form-control" id="usuario" name="usuario" maxlength="50" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="contrasena" class="form-label">Contraseña *</label>
+                                    <!-- type="password" oculta los caracteres al escribir; maxlength="255" soporta hashes seguros -->
+                                    <input type="password" class="form-control" id="contrasena" name="contrasena" maxlength="255" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Botón principal en morado (#4f2c50) y botón secundario para limpiar los campos -->
+                            <button type="submit" class="btn text-white" style="background-color: #4f2c50; border-color: #4f2c50;">Guardar Encargado</button>
+                            <button type="reset" class="btn btn-outline-secondary ms-2">Limpiar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+       <!-- 3. Tarjeta con la Tabla de Solicitantes (conectada a la tabla: solicitantes) -->
+        <div class="card shadow-sm mb-4">
+            <!-- Encabezado con título a la izquierda y buscador rápido a la derecha -->
+            <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span class="fw-bold">Directorio de Solicitantes</span>
+                <!-- Campo de búsqueda en tiempo real que filtrará las filas desde JavaScript (app.js) -->
+                <input type="text" id="buscarSolicitante" class="form-control form-control-sm w-auto" placeholder="Buscar solicitante...">
+            </div>
+            
+            <!-- Cuerpo sin relleno (p-0) para ajustar la tabla al borde de la tarjeta -->
+            <div class="card-body p-0">
+                <!-- Contenedor responsivo para permitir desplazamiento horizontal en pantallas pequeñas -->
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="tablaSolicitantes">
+                        <!-- Encabezados de las 7 columnas del directorio -->
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>N° Institucional</th>
+                                <th>Nombre</th>
+                                <th>Departamento</th>
+                                <th>Teléfono</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <!-- Cuerpo de la tabla donde JavaScript/PHP cargará los solicitantes registrados -->
+                        <tbody>
+                            <tr>
+                                <!-- colspan="7" abarca todas las columnas mientras no existan registros -->
+                                <td colspan="7" class="text-center text-muted py-4">No hay solicitantes registrados</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+       <!-- 4. Tarjeta con la Tabla de Encargados (conectada a la tabla: encargados; omite contraseña por seguridad) -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-bold">
+                Directorio de Encargados del Sistema
+            </div>
+            
+            <!-- Cuerpo sin relleno (p-0) para ajustar la tabla al borde de la tarjeta -->
+            <div class="card-body p-0">
+                <!-- Contenedor responsivo para permitir desplazamiento horizontal en pantallas pequeñas -->
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="tablaEncargados">
+                        <!-- Encabezados de las 6 columnas visibles del personal encargado -->
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>N° Empleado</th>
+                                <th>Nombre</th>
+                                <th>Usuario</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <!-- Cuerpo de la tabla donde JavaScript/PHP cargará los encargados registrados -->
+                        <tbody>
+                            <tr>
+                                <!-- colspan="6" abarca todas las columnas mientras no existan registros -->
+                                <td colspan="6" class="text-center text-muted py-4">No hay encargados registrados</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript de Bootstrap 5.3 (necesario para menús desplegables y componentes interactivos) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Archivo JavaScript propio para conectar formularios y tablas con PHP -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

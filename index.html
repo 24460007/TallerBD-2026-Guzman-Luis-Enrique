@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">  <!-- Define la codificación de caracteres para que se vean bien los acentos y la letra ñ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <!-- Ajusta el ancho de la página al tamaño de la pantalla (celular, tablet o computadora) -->
+    <title>SistemaControl - Inicio</title>           <!-- Título que aparece en la pestaña del navegador -->
+   
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">    <!-- Carga Bootstrap 5.3 desde internet: nos da el diseño listo para botones, tablas, menús y formularios -->
+   
+    <!-- CSS propio -->
+    <link rel="stylesheet" href="css/estilos.css">   <!-- Conecta nuestra hoja de estilos personalizada (colores, fuentes o márgenes propios) -->
+</head>
+
+<body>
+    <!-- Barra de navegación con pestañas -->
+   <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #4f2c50;">    <!-- Barra de navegación superior de color azul (bg-primary) que se adapta a pantallas chicas (navbar-expand-lg) -->
+        <div class="container">                                   <!-- Contenedor centrado para que los elementos no queden pegados a las orillas de la pantalla -->
+            <a class="navbar-brand fw-bold" href="index.html">SistemaControl</a>   <!-- Logo o nombre del sistema a la izquierda; al hacer clic regresa al inicio -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion">  <!-- Botón de "hamburguesa" (tres rayitas) que aparece solo en celulares o ventanas pequeñas -->
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuNavegacion">   <!-- Contenedor colapsable que guarda los enlaces del menú -->
+                <ul class="navbar-nav ms-auto">                          <!-- Lista de enlaces alineada a la derecha (ms-auto) -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Inicio</a>     <!-- 'active' resalta en blanco brillante la pestaña donde estamos actualmente -->
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="equipos.html">Equipos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prestamos.html">Préstamos y Devoluciones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="solicitantes.html">Solicitantes</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Contenido principal de la pantalla -->
+   <main class="container my-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">     <!-- Encabezado superior con título a la izquierda y etiqueta de sesión a la derecha -->
+            <h4 class="mb-0">Panel General</h4>
+            <span class="badge bg-secondary">Encargado en sesión: --</span>
+        </div>
+
+        <!-- Tarjetas de resumen según disponibilidad en tabla: equipos -->
+        <div class="row g-3 mb-4">                 <!-- Fila de 4 tarjetas de resumen que muestran el conteo por estado de la tabla 'equipos' -->
+           
+            <!-- Tarjeta 1: Total general de equipos registrados -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card card-resumen p-3">
+                    <small class="text-muted text-uppercase fw-bold">Total Equipos</small>
+                    <h2 class="mb-0 mt-1">--</h2>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2: Equipos con disponibilidad = 'disponible' (borde y texto verde) -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card card-resumen p-3" style="border-left-color: #198754;">
+                    <small class="text-muted text-uppercase fw-bold">Disponibles</small>
+                    <h2 class="mb-0 mt-1 text-success">--</h2>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: Equipos con disponibilidad = 'prestado' (borde y texto amarillo) -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card card-resumen p-3" style="border-left-color: #ffc107;">
+                    <small class="text-muted text-uppercase fw-bold">Prestados</small>
+                    <h2 class="mb-0 mt-1 text-warning">--</h2>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4: Equipos en 'mantenimiento' o 'baja' (borde y texto rojo) -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card card-resumen p-3" style="border-left-color: #dc3545;">
+                    <small class="text-muted text-uppercase fw-bold">Mantenimiento / Baja</small>
+                    <h2 class="mb-0 mt-1 text-danger">--</h2>
+                </div>
+            </div>
+        </div>
+
+<!-- Tarjeta de Accesos Rápidos con sombra suave (shadow-sm) y margen inferior (mb-4) -->       
+  <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Accesos Rápidos</h5>    <!-- Título y texto descriptivo de la tarjeta -->
+                <p class="card-text text-muted">Seleccione una operación para gestionar el inventario o registrar préstamos y devoluciones.</p>
+                <!-- Botón principal azul (btn-primary) para ir directo a registrar un préstamo -->
+                <a href="prestamos.html" class="btn text-white me-2 mb-2 mb-sm-0" style="background-color: #4f2c50; border-color: #4f2c50;">+ Registrar Préstamo</a>                <!-- Botones secundarios con borde gris (btn-outline-secondary) para navegar a equipos y solicitantes -->
+                <a href="equipos.html" class="btn btn-outline-secondary me-2 mb-2 mb-sm-0">Gestionar Equipos</a>
+                <a href="solicitantes.html" class="btn btn-outline-secondary">Gestionar Solicitantes</a>
+            </div>
+        </div>
+
+        <!-- Tabla de últimos movimientos alineada exactamente con tabla: prestamos -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-bold">   <!-- Encabezado blanco de la tarjeta -->
+                Últimos Movimientos (Préstamos y Devoluciones)
+            </div>
+            <div class="card-body p-0">        <!-- Cuerpo sin relleno extra (p-0) para que la tabla quede pegada a los bordes de la tarjeta -->
+                    <div class="table-responsive">       <!-- Contenedor responsivo para que la tabla se pueda deslizar horizontalmente en celulares -->
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">    <!-- Encabezados de las 7 columnas de la tabla -->
+                            <tr>
+                                <th>ID</th>
+                                <th>Equipo (N° Inventario)</th>
+                                <th>Solicitante</th>
+                                <th>Encargado Entrega</th>
+                                <th>Fecha Préstamo</th>
+                                <th>Fecha Devolución</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>    <!-- Cuerpo de la tabla donde JavaScript/PHP insertará las filas dinámicamente -->
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">Sin movimientos registrados</td>        <!-- colspan="7" abarca las 7 columnas mientras la tabla esté vacía -->
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap 5.3 JS -->  <!-- JavaScript de Bootstrap 5.3 (necesario para que funcione el menú desplegable en celulares) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Enlazar  js-->
+<!-- Archivo JavaScript propio donde programaremos la carga de datos desde PHP -->
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS propio -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
